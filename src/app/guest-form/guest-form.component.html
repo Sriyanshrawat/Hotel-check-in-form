@@ -1,0 +1,175 @@
+<div class="wrap">
+  <!-- Brand header -->
+  <header class="brand">
+    <div class="brand-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </div>
+    <h1 class="brand-title">Aadishri <span class="gold">Hotels & Resorts</span></h1>
+    <p class="brand-sub">Guest Registration — Begin your journey with us</p>
+  </header>
+
+  <!-- Form card -->
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- Personal info -->
+      <div class="section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Personal information
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Full name <span class="req">★</span></label>
+          <input formControlName="name" placeholder="e.g. Rahul Sharma"
+            [class.error]="submitted && f['name'].invalid" />
+          <span class="err-msg" *ngIf="submitted && f['name'].errors?.['required']">Name is required</span>
+          <span class="err-msg" *ngIf="submitted && f['name'].errors?.['minlength']">Minimum 2 characters</span>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select formControlName="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Date of birth</label>
+          <input type="date" formControlName="dob" [max]="today()" />
+        </div>
+        <div class="field">
+          <label>Nationality</label>
+          <input formControlName="nationality" placeholder="e.g. Indian" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Contact details -->
+      <div class="section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 11.5 19.79 19.79 0 0 1 1.08 2.18 2 2 0 0 1 3.05 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        Contact details
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Phone number <span class="req">★</span></label>
+          <input formControlName="phone" placeholder="+91 98765 43210"
+            [class.error]="submitted && f['phone'].invalid" />
+          <span class="err-msg" *ngIf="submitted && f['phone'].errors?.['required']">Phone is required</span>
+          <span class="err-msg" *ngIf="submitted && f['phone'].errors?.['pattern']">Enter a valid phone number</span>
+        </div>
+        <div class="field">
+          <label>Email address <span class="req">★</span></label>
+          <input type="email" formControlName="email" placeholder="you@email.com"
+            [class.error]="submitted && f['email'].invalid" />
+          <span class="err-msg" *ngIf="submitted && f['email'].errors?.['required']">Email is required</span>
+          <span class="err-msg" *ngIf="submitted && f['email'].errors?.['email']">Enter a valid email</span>
+        </div>
+        <div class="field full-width">
+          <label>Home address</label>
+          <input formControlName="address" placeholder="Street, City, State" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Trip details -->
+      <div class="section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Trip details
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Destination <span class="req">★</span></label>
+          <input formControlName="destination" placeholder="e.g. Goa, Shimla, Jaipur"
+            [class.error]="submitted && f['destination'].invalid" />
+          <span class="err-msg" *ngIf="submitted && f['destination'].errors?.['required']">Destination is required</span>
+        </div>
+        <div class="field">
+          <label>Room type</label>
+          <select formControlName="roomType">
+            <option value="">Select</option>
+            <option>Standard Single</option>
+            <option>Standard Double</option>
+            <option>Deluxe Room</option>
+            <option>Suite</option>
+            <option>Presidential Suite</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Check-in date <span class="req">★</span></label>
+          <input type="date" formControlName="checkin" [min]="today()"
+            [class.error]="(submitted && f['checkin'].invalid) || dateError" />
+          <span class="err-msg" *ngIf="submitted && f['checkin'].errors?.['required']">Check-in date is required</span>
+        </div>
+        <div class="field">
+          <label>Check-out date <span class="req">★</span></label>
+          <input type="date" formControlName="checkout" [min]="today()"
+            [class.error]="(submitted && f['checkout'].invalid) || dateError" />
+          <span class="err-msg" *ngIf="submitted && f['checkout'].errors?.['required']">Check-out date is required</span>
+          <span class="err-msg" *ngIf="dateError">Check-out must be after check-in</span>
+        </div>
+        <div class="field">
+          <label>No. of guests</label>
+          <input type="number" formControlName="numGuests" min="1" max="20" />
+        </div>
+        <div class="field">
+          <label>Purpose of visit</label>
+          <select formControlName="purpose">
+            <option value="">Select</option>
+            <option>Leisure / Holiday</option>
+            <option>Business</option>
+            <option>Wedding</option>
+            <option>Medical</option>
+            <option>Religious pilgrimage</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Additional -->
+      <div class="section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Additional requests
+      </div>
+      <div class="form-grid">
+        <div class="field full-width">
+          <label>Special requests or dietary requirements</label>
+          <textarea formControlName="requests" rows="3"
+            placeholder="e.g. early check-in, wheelchair access, vegetarian meals…"></textarea>
+        </div>
+        <div class="field">
+          <label>ID / Passport number</label>
+          <input formControlName="idNumber" placeholder="For verification purposes only" />
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Submit registration
+      </button>
+
+      <!-- Success -->
+      <div class="success-box" *ngIf="successId">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div>
+          <p class="success-title">Registration confirmed!</p>
+          <p class="success-id">Booking ID: <strong>{{ successId }}</strong></p>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Admin link -->
+  <div class="admin-link-wrap">
+    <a routerLink="/admin" class="admin-link">Hotel staff — Admin portal →</a>
+  </div>
+</div>

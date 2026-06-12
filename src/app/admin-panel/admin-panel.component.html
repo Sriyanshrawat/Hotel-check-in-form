@@ -1,0 +1,161 @@
+<div class="wrap">
+  <!-- Header -->
+  <header class="brand">
+    <div class="brand-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </div>
+    <h1 class="brand-title">Aadishri <span class="gold">Hotels & Resorts</span></h1>
+    <p class="brand-sub">Staff Admin Portal</p>
+  </header>
+
+  <!-- Login -->
+  <div class="login-card" *ngIf="!isLoggedIn()">
+    <div class="login-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <h2>Admin sign in</h2>
+    <p class="login-sub">Authorised personnel only</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <div class="field">
+        <label>User ID</label>
+        <input formControlName="userId" placeholder="Enter your user ID" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="••••••••••" autocomplete="current-password" />
+      </div>
+      <div class="error-box" *ngIf="loginError()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Invalid credentials. Please try again.
+      </div>
+      <button type="submit" class="btn-login">Sign in</button>
+    </form>
+    <div class="back-link">
+      <a routerLink="/">← Back to guest form</a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div *ngIf="isLoggedIn()">
+    <div class="dash-header">
+      <div>
+        <h2 class="dash-title">Guest records</h2>
+        <p class="dash-sub">All registrations — Aadishri Hotels & Resorts</p>
+      </div>
+      <div class="dash-actions">
+        <a routerLink="/" class="btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Guest form
+        </a>
+        <button class="btn-ghost" (click)="logout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">{{ stats().total }}</div>
+        <div class="stat-lbl">Total registrations</div>
+      </div>
+      <div class="stat-card staying">
+        <div class="stat-num">{{ stats().staying }}</div>
+        <div class="stat-lbl">Currently staying</div>
+      </div>
+      <div class="stat-card upcoming">
+        <div class="stat-num">{{ stats().upcoming }}</div>
+        <div class="stat-lbl">Upcoming</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-row">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search by name, destination, phone, ID…" (input)="onSearch($event)" />
+      </div>
+      <select (change)="onFilter($event)" class="filter-select">
+        <option value="all">All statuses</option>
+        <option value="upcoming">Upcoming</option>
+        <option value="checked-in">Checked in</option>
+        <option value="checked-out">Checked out</option>
+      </select>
+    </div>
+
+    <p class="count-label">Showing <strong>{{ guests().length }}</strong> record{{ guests().length !== 1 ? 's' : '' }}</p>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="guests().length === 0">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <p>No guest records found.</p>
+    </div>
+
+    <!-- Guest cards -->
+    <div class="guests-list">
+      <div class="guest-card" *ngFor="let g of guests()">
+        <div class="guest-card-top">
+          <div class="avatar">{{ g.name[0].toUpperCase() }}</div>
+          <div class="guest-main">
+            <div class="guest-name">{{ g.name }}</div>
+            <div class="guest-meta-top">
+              <span class="badge" [ngClass]="getStatus(g).cls">{{ getStatus(g).label }}</span>
+              <span class="room-pill" *ngIf="g.roomType">{{ g.roomType }}</span>
+            </div>
+          </div>
+          <span class="booking-id">{{ g.id }}</span>
+        </div>
+
+        <div class="guest-details">
+          <div class="detail-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 11.5 19.79 19.79 0 0 1 1.08 2.18 2 2 0 0 1 3.05 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+            <span>{{ g.phone }}</span>
+          </div>
+          <div class="detail-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>{{ g.email }}</span>
+          </div>
+          <div class="detail-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>{{ g.destination }}</span>
+          </div>
+          <div class="detail-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>{{ fmtDate(g.checkin) }} → {{ fmtDate(g.checkout) }}</span>
+          </div>
+          <div class="detail-item" *ngIf="g.numGuests">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>{{ g.numGuests }} guest{{ g.numGuests > 1 ? 's' : '' }}</span>
+          </div>
+          <div class="detail-item" *ngIf="g.nationality">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>{{ g.nationality }}</span>
+          </div>
+          <div class="detail-item" *ngIf="g.purpose">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>{{ g.purpose }}</span>
+          </div>
+          <div class="detail-item" *ngIf="g.idNumber">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>ID: {{ g.idNumber }}</span>
+          </div>
+          <div class="detail-item full" *ngIf="g.address">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>{{ g.address }}</span>
+          </div>
+          <div class="detail-item full requests" *ngIf="g.requests">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>{{ g.requests }}</span>
+          </div>
+        </div>
+
+        <div class="guest-footer">Registered: {{ fmtDT(g.submittedAt) }}</div>
+      </div>
+    </div>
+  </div>
+</div>

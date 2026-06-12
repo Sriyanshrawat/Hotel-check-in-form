@@ -1,0 +1,158 @@
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.brand {
+  text-align: center;
+  padding: 2rem 0 1.75rem;
+}
+.brand-logo {
+  width: 56px; height: 56px;
+  background: #1a3a5c; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: .75rem;
+}
+.brand-title { font-size: 22px; font-weight: 500; color: #1a1a1a; margin-bottom: 4px; }
+.gold { color: #c9a84c; }
+.brand-sub { font-size: 13px; color: #666; }
+
+/* Login */
+.login-card {
+  background: #fff; border: 1px solid #e8e8e8; border-radius: 16px;
+  padding: 2rem; max-width: 360px; margin: 0 auto;
+  box-shadow: 0 2px 16px rgba(0,0,0,.06); text-align: center;
+}
+.login-icon {
+  width: 52px; height: 52px; background: #eef2f7; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+}
+.login-card h2 { font-size: 18px; font-weight: 500; color: #1a1a1a; margin-bottom: 4px; }
+.login-sub { font-size: 13px; color: #888; margin-bottom: 1.25rem; }
+
+.field { text-align: left; margin-bottom: 12px; display: flex; flex-direction: column; gap: 5px; }
+label { font-size: 13px; font-weight: 500; color: #444; }
+input {
+  font-family: inherit; font-size: 14px; color: #1a1a1a;
+  background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+  padding: 9px 12px; outline: none; transition: border-color .15s;
+  &:focus { border-color: #1a3a5c; box-shadow: 0 0 0 3px rgba(26,58,92,.08); background: #fff; }
+}
+.error-box {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #d63031;
+  background: #fff8f8; border: 1px solid #f5c6c6; border-radius: 7px;
+  padding: 8px 12px; margin-bottom: 10px;
+}
+.btn-login {
+  width: 100%; padding: 11px; background: #1a3a5c; color: #fff;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 500;
+  cursor: pointer; transition: background .15s;
+  &:hover { background: #142d48; }
+}
+.back-link { margin-top: 1rem; a { font-size: 13px; color: #888; text-decoration: none; &:hover { color: #1a3a5c; } } }
+
+/* Dashboard */
+.dash-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1.25rem; flex-wrap: wrap; gap: 12px;
+}
+.dash-title { font-size: 20px; font-weight: 500; color: #1a1a1a; }
+.dash-sub { font-size: 13px; color: #888; margin-top: 3px; }
+.dash-actions { display: flex; gap: 8px; }
+.btn-ghost {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: #444; background: #fff;
+  border: 1px solid #ddd; border-radius: 8px; padding: 7px 14px;
+  cursor: pointer; text-decoration: none; transition: background .12s;
+  &:hover { background: #f5f5f5; }
+}
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 1.25rem;
+  @media (max-width: 480px) { grid-template-columns: 1fr 1fr; }
+}
+.stat-card {
+  background: #f8f9fb; border-radius: 12px; padding: 1rem; text-align: center;
+  border: 1px solid #eee;
+  &.staying .stat-num { color: #0f6e56; }
+  &.upcoming .stat-num { color: #ba7517; }
+}
+.stat-num { font-size: 26px; font-weight: 500; color: #1a3a5c; }
+.stat-lbl { font-size: 12px; color: #888; margin-top: 3px; }
+
+.filters-row {
+  display: flex; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.search-wrap {
+  flex: 1; min-width: 200px; position: relative; display: flex; align-items: center;
+  svg { position: absolute; left: 12px; pointer-events: none; }
+  input {
+    width: 100%; padding: 9px 12px 9px 34px;
+    font-family: inherit; font-size: 14px; color: #1a1a1a;
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    outline: none; transition: border-color .15s;
+    &:focus { border-color: #1a3a5c; }
+  }
+}
+.filter-select {
+  font-family: inherit; font-size: 14px; color: #444;
+  background: #fff; border: 1px solid #ddd; border-radius: 8px;
+  padding: 9px 12px; cursor: pointer; outline: none;
+}
+.count-label { font-size: 13px; color: #888; margin-bottom: .75rem; strong { color: #1a1a1a; } }
+
+/* Empty */
+.empty-state {
+  text-align: center; padding: 3rem 1rem; color: #bbb;
+  svg { margin-bottom: .75rem; }
+  p { font-size: 14px; }
+}
+
+/* Guest cards */
+.guests-list { display: flex; flex-direction: column; gap: 12px; }
+.guest-card {
+  background: #fff; border: 1px solid #e8e8e8; border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,.04);
+  transition: box-shadow .15s;
+  &:hover { box-shadow: 0 3px 14px rgba(0,0,0,.08); }
+}
+.guest-card-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.avatar {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: #1a3a5c; color: #c9a84c; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 600;
+}
+.guest-main { flex: 1; }
+.guest-name { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+.guest-meta-top { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.booking-id {
+  font-size: 11px; color: #888; background: #f5f5f5; border: 1px solid #e8e8e8;
+  border-radius: 99px; padding: 3px 10px; white-space: nowrap;
+}
+
+.badge {
+  font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px;
+  &.badge-checkin { background: #dff5ed; color: #0f6e56; }
+  &.badge-checkout { background: #e8e8e8; color: #555; }
+  &.badge-pending { background: #fef3da; color: #a07010; }
+}
+.room-pill { font-size: 12px; color: #666; }
+
+.guest-details {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px;
+  padding: 12px 0; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0;
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+}
+.detail-item {
+  display: flex; align-items: flex-start; gap: 7px; font-size: 13px; color: #444;
+  svg { flex-shrink: 0; margin-top: 2px; color: #1a3a5c; opacity: .7; }
+  &.full { grid-column: 1 / -1; }
+  &.requests { color: #666; font-style: italic; }
+}
+.guest-footer { font-size: 11px; color: #aaa; margin-top: 10px; }
